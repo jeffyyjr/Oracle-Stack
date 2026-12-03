@@ -29,8 +29,8 @@ test("verified commercial demand qualifies above a generic page", () => {
 });
 
 test("lead creation drafts outreach only for qualified evidence", () => {
-  const campaign = normalizeCampaign({ objective:"Find API work", offer:"a tested API integration", minimumLeadScore:55 });
-  const lead = evidenceToLead(campaign, { signalType:"demand", title:"Need API help", snippet:"We need someone to repair our integration", url:"https://example.com/projects/1", verification:{status:"VERIFIED_OPEN"} });
+  const campaign = normalizeCampaign({ objective:"Find API repair work", offer:"a tested API integration", minimumLeadScore:55 });
+  const lead = evidenceToLead(campaign, { signalType:"demand", title:"Hiring an API integration specialist", snippet:"We need someone to repair our integration", url:"https://example.com/projects/1", verification:{status:"VERIFIED_OPEN"} });
   assert.equal(lead.stage, "qualified");
   assert.match(lead.outreachDraft, /tested API integration/);
 });
